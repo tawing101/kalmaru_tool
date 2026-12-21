@@ -5,128 +5,250 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#184532" />
+  <meta name="theme-color" content="#f8f7f2" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
-  <title>Kalmaru Staff — Antoniette</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="apple-touch-icon" href="icon-apple-180.png" />
+  <title>Kalmaru Haven — Antoniette</title>
   <style>
     :root {
-      --bg: #f4f1ea;
+      --bg: #f8f7f2;
       --surface: #ffffff;
-      --btn-bg: #faf8f3;
-      --border: #e4ded2;
-      --brand: #184532;
-      --brand-2: #246348;
-      --brand-soft: #eaf4ee;
-      --text: #22201d;
-      --muted: #6f6a61;
-      --shadow: rgba(24, 69, 50, 0.08);
+      --border: #edeae0;
+      --icon-bg: #e7ebd9;
+      --navy: #1d2b4f;
+      --sand: #b89f82;
+      --muted: #8c93a0;
+      --chevron: #bfa98e;
+      --shadow: rgba(29, 43, 79, 0.04);
     }
     body.dark {
-      --bg: #111513;
-      --surface: #1b221f;
-      --btn-bg: #232c28;
-      --border: #2f3b35;
-      --brand: #3ea374;
-      --brand-2: #2c7a56;
-      --brand-soft: #26362f;
-      --text: #f0eee9;
-      --muted: #9aa39e;
-      --shadow: rgba(0, 0, 0, 0.35);
+      --bg: #11151d;
+      --surface: #1a202c;
+      --border: #283142;
+      --icon-bg: #252e3f;
+      --navy: #edf1f7;
+      --sand: #c9b296;
+      --muted: #8d97a8;
+      --chevron: #8d97a8;
+      --shadow: rgba(0, 0, 0, 0.3);
     }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; transition:background 0.2s ease,color 0.2s ease; }
-    .card { position:relative; width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:26px 22px; box-shadow:0 10px 30px var(--shadow); text-align:center; transition:background 0.2s ease,border-color 0.2s ease; }
-    .theme-toggle { position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:var(--btn-bg); color:var(--text); font-size:17px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
-    .theme-toggle:active { transform:scale(0.94); }
-    .logo-img { width:68px; height:68px; margin:0 auto 12px; border-radius:16px; display:block; object-fit:cover; border:1px solid var(--border); box-shadow:0 6px 16px rgba(0,0,0,0.14); }
-    h1 { margin:0; font-size:20px; font-weight:800; color:var(--text); }
-    p.sub { margin:6px 0 20px; font-size:13px; color:var(--muted); }
-    .sec-label { text-align:left; font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.6px; margin:18px 0 8px; }
-    .sec-label:first-of-type { margin-top:0; }
-    .btn-list { display:grid; gap:10px; text-align:left; }
-    .portal-btn { width:100%; display:flex; align-items:center; justify-content:space-between; text-decoration:none; background:var(--btn-bg); border:1.5px solid var(--border); border-radius:14px; padding:13px 15px; color:var(--text); cursor:pointer; transition:transform 0.12s ease,border-color 0.15s ease,background 0.15s ease; }
-    .portal-btn:hover { border-color:var(--brand); background:var(--brand-soft); }
-    .portal-btn:active { transform:scale(0.98); }
-    .s-left { display:flex; align-items:center; gap:12px; text-align:left; }
-    .avatar { width:38px; height:38px; border-radius:11px; background:#184532; color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .avatar.ops { background:#4c3f91; font-size:17px; }
-    .avatar.pnb { background:#1d4e89; font-size:17px; }
-    .avatar.checkin { background:#b4690e; font-size:17px; }
-    .s-name { font-size:14.5px; font-weight:800; color:var(--text); }
-    .s-role { font-size:11px; color:var(--muted); margin-top:2px; }
-    .arrow { font-size:18px; font-weight:800; color:var(--brand); }
-    .note { margin-top:20px; font-size:11px; color:var(--muted); line-height:1.4; }
-    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center; padding:18px; z-index:50; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 18px 40px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wrap {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px var(--shadow);
+      z-index: 10;
+    }
+    .logo-img {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      margin: 0 auto 10px;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 4px 14px var(--shadow);
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--sand);
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: var(--sand);
+      margin: 2px 0 0;
+    }
+    .sec-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin: 24px 0 18px;
+    }
+    .btn-list {
+      display: grid;
+      gap: 12px;
+      text-align: left;
+    }
+    .portal-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      color: var(--navy);
+      box-shadow: 0 2px 10px var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .portal-btn:active { transform: scale(0.985); }
+    .portal-btn:hover { border-color: var(--sand); }
+    .s-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--icon-bg);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .s-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .s-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chevron {
+      color: var(--chevron);
+      flex-shrink: 0;
+    }
+    .footer {
+      margin-top: 28px;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    /* PNB QR Modal */
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center; padding:18px; z-index:50; }
     .modal-bg.show { display:flex; }
-    .modal { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:18px 18px 16px; width:100%; max-width:340px; box-shadow:0 18px 40px rgba(0,0,0,0.35); text-align:center; }
-    .modal h2 { margin:0 0 4px; font-size:16px; font-weight:800; color:#4f8bd6; }
+    .modal { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:18px 18px 16px; width:100%; max-width:340px; box-shadow:0 18px 40px rgba(0,0,0,0.3); text-align:center; }
+    .modal h2 { margin:0 0 4px; font-size:16px; font-weight:800; color:var(--navy); }
     .modal p { margin:0 0 12px; font-size:12px; color:var(--muted); }
     .qr-img { width:100%; max-height:60vh; object-fit:contain; border-radius:12px; border:1px solid var(--border); background:#fff; display:block; margin:0 auto 12px; }
-    .close-btn { width:100%; background:#184532; color:#fff; border:none; border-radius:12px; padding:12px; font-size:14px; font-weight:700; cursor:pointer; }
+    .close-btn { width:100%; background:#1d2b4f; color:#fff; border:none; border-radius:12px; padding:12px; font-size:14px; font-weight:700; cursor:pointer; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
-    <img class="logo-img" src="icon.png" alt="Kalmaru Haven" />
-    <h1>Kalmaru Haven</h1>
-    <p class="sub">Antoniette S. Porta · Staff Portal</p>
+  <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
 
-    <div class="sec-label">Daily / Time-In &amp; Out</div>
+  <div class="wrap">
+    <img class="logo-img" src="icon-192.png" alt="Kalmaru Haven" />
+    <div class="brand-title">KALMARU</div>
+    <div class="brand-sub">HAVEN</div>
+
+    <div class="sec-label">Antoniette · Staff Tools</div>
+
     <div class="btn-list">
       <a class="portal-btn" href="https://script.google.com/macros/s/AKfycbx8P_ZMLdu6A2Bu86gn94zs0L5IH9C7yM_2_6fBQMvoNf3HZxqbl0PG5JBNbxhnKeOd/exec?staff=Antoniette%20S.%20Porta">
         <div class="s-left">
-          <div class="avatar">AP</div>
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
           <div>
             <div class="s-name">Time In / Out &amp; Rooms</div>
-            <div class="s-role">Antoniette S. Porta</div>
+            <div class="s-role">Daily attendance · Antoniette</div>
           </div>
         </div>
-        <span class="arrow">→</span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </a>
-    </div>
 
-    <div class="sec-label">Quick Tools</div>
-    <div class="btn-list">
       <a class="portal-btn" href="https://script.google.com/macros/s/AKfycbzRCPe36kljPzEh5j7O5CXcguTm7G25XYrZxsZPnYOUzFhyHnlI8--IZgfH3r13KIoE/exec" target="_blank" rel="noopener">
         <div class="s-left">
-          <div class="avatar ops">📊</div>
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+          </div>
           <div>
-            <div class="s-name">Room &amp; Ops Dashboard</div>
-            <div class="s-role">Arrivals, Departures &amp; Calendar</div>
+            <div class="s-name">Staff Dashboard</div>
+            <div class="s-role">Room status &amp; daily view</div>
           </div>
         </div>
-        <span class="arrow">→</span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <a class="portal-btn" href="checkin.html">
+        <div class="s-left">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="s-name">Guest Check-In</div>
+            <div class="s-role">QR &amp; form for arriving guests</div>
+          </div>
+        </div>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </a>
 
       <button type="button" class="portal-btn" onclick="openQrModal()">
         <div class="s-left">
-          <div class="avatar pnb">💳</div>
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg>
+          </div>
           <div>
-            <div class="s-name">Online Payment / PNB</div>
-            <div class="s-role">InstaPay &amp; PNB QR Code</div>
+            <div class="s-name">Payment QR</div>
+            <div class="s-role">Show InstaPay QR to a guest</div>
           </div>
         </div>
-        <span class="arrow">→</span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
       </button>
-
-      <a class="portal-btn" href="https://tawing101.github.io/kalmaru_tool/checkin.html" target="_blank" rel="noopener">
-        <div class="s-left">
-          <div class="avatar checkin">🛎️</div>
-          <div>
-            <div class="s-name">Guest Check-In</div>
-            <div class="s-role">QR Code &amp; Check-In Form</div>
-          </div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
     </div>
 
-    <div class="note">
-      Shift: 7:00 AM – 4:00 PM<br />
-      On Android Chrome: tap ⋮ → <strong>Add to Home screen</strong>.
+    <div class="footer">
+      Kalmaru Haven · Siargao Island<br />
+      Shift: 7:00 AM – 4:00 PM
     </div>
   </div>
 
@@ -134,7 +256,7 @@
     <div class="modal" onclick="event.stopPropagation()">
       <h2>PNB · InstaPay QR</h2>
       <p>kalmaru Haven Siargao · Account No. XXXX XXXX 1491</p>
-      <img class="qr-img" src="pnb-qr.jpg" alt="PNB InstaPay QR Code" />
+      <img class="qr-img" src="payment-qr.jpg" alt="PNB InstaPay QR Code" />
       <button type="button" class="close-btn" onclick="closeQrModal()">Close</button>
     </div>
   </div>
