@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#184532" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>Kalmaru Staff — Antoniette</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --btn-bg: #faf8f3;
+      --border: #e4ded2;
+      --brand: #184532;
+      --brand-2: #246348;
+      --brand-soft: #eaf4ee;
+      --text: #22201d;
+      --muted: #6f6a61;
+      --shadow: rgba(24, 69, 50, 0.08);
+    }
+    body.dark {
+      --bg: #111513;
+      --surface: #1b221f;
+      --btn-bg: #232c28;
+      --border: #2f3b35;
+      --brand: #3ea374;
+      --brand-2: #2c7a56;
+      --brand-soft: #26362f;
+      --text: #f0eee9;
+      --muted: #9aa39e;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; transition:background 0.2s ease,color 0.2s ease; }
+    .card { position:relative; width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:26px 22px; box-shadow:0 10px 30px var(--shadow); text-align:center; transition:background 0.2s ease,border-color 0.2s ease; }
+    .theme-toggle { position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:var(--btn-bg); color:var(--text); font-size:17px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .theme-toggle:active { transform:scale(0.94); }
+    .logo-img { width:68px; height:68px; margin:0 auto 12px; border-radius:16px; display:block; object-fit:cover; border:1px solid var(--border); box-shadow:0 6px 16px rgba(0,0,0,0.14); }
+    h1 { margin:0; font-size:20px; font-weight:800; color:var(--text); }
+    p.sub { margin:6px 0 20px; font-size:13px; color:var(--muted); }
+    .sec-label { text-align:left; font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.6px; margin:18px 0 8px; }
+    .sec-label:first-of-type { margin-top:0; }
+    .btn-list { display:grid; gap:10px; text-align:left; }
+    .portal-btn { width:100%; display:flex; align-items:center; justify-content:space-between; text-decoration:none; background:var(--btn-bg); border:1.5px solid var(--border); border-radius:14px; padding:13px 15px; color:var(--text); cursor:pointer; transition:transform 0.12s ease,border-color 0.15s ease,background 0.15s ease; }
+    .portal-btn:hover { border-color:var(--brand); background:var(--brand-soft); }
+    .portal-btn:active { transform:scale(0.98); }
+    .s-left { display:flex; align-items:center; gap:12px; text-align:left; }
+    .avatar { width:38px; height:38px; border-radius:11px; background:#184532; color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .avatar.ops { background:#4c3f91; font-size:17px; }
+    .avatar.pnb { background:#1d4e89; font-size:17px; }
+    .avatar.checkin { background:#b4690e; font-size:17px; }
+    .s-name { font-size:14.5px; font-weight:800; color:var(--text); }
+    .s-role { font-size:11px; color:var(--muted); margin-top:2px; }
+    .arrow { font-size:18px; font-weight:800; color:var(--brand); }
+    .note { margin-top:20px; font-size:11px; color:var(--muted); line-height:1.4; }
+    .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center; padding:18px; z-index:50; }
+    .modal-bg.show { display:flex; }
+    .modal { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:18px 18px 16px; width:100%; max-width:340px; box-shadow:0 18px 40px rgba(0,0,0,0.35); text-align:center; }
+    .modal h2 { margin:0 0 4px; font-size:16px; font-weight:800; color:#4f8bd6; }
+    .modal p { margin:0 0 12px; font-size:12px; color:var(--muted); }
+    .qr-img { width:100%; max-height:60vh; object-fit:contain; border-radius:12px; border:1px solid var(--border); background:#fff; display:block; margin:0 auto 12px; }
+    .close-btn { width:100%; background:#184532; color:#fff; border:none; border-radius:12px; padding:12px; font-size:14px; font-weight:700; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+    <img class="logo-img" src="icon.png" alt="Kalmaru Haven" />
+    <h1>Kalmaru Haven</h1>
+    <p class="sub">Antoniette S. Porta · Staff Portal</p>
+
+    <div class="sec-label">Daily / Time-In &amp; Out</div>
+    <div class="btn-list">
+      <a class="portal-btn" href="https://script.google.com/macros/s/AKfycbx8P_ZMLdu6A2Bu86gn94zs0L5IH9C7yM_2_6fBQMvoNf3HZxqbl0PG5JBNbxhnKeOd/exec?staff=Antoniette%20S.%20Porta">
+        <div class="s-left">
+          <div class="avatar">AP</div>
+          <div>
+            <div class="s-name">Time In / Out &amp; Rooms</div>
+            <div class="s-role">Antoniette S. Porta</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="sec-label">Quick Tools</div>
+    <div class="btn-list">
+      <a class="portal-btn" href="https://script.google.com/macros/s/AKfycbzRCPe36kljPzEh5j7O5CXcguTm7G25XYrZxsZPnYOUzFhyHnlI8--IZgfH3r13KIoE/exec" target="_blank" rel="noopener">
+        <div class="s-left">
+          <div class="avatar ops">📊</div>
+          <div>
+            <div class="s-name">Room &amp; Ops Dashboard</div>
+            <div class="s-role">Arrivals, Departures &amp; Calendar</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <button type="button" class="portal-btn" onclick="openQrModal()">
+        <div class="s-left">
+          <div class="avatar pnb">💳</div>
+          <div>
+            <div class="s-name">Online Payment / PNB</div>
+            <div class="s-role">InstaPay &amp; PNB QR Code</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </button>
+
+      <a class="portal-btn" href="https://tawing101.github.io/kalmaru_tool/checkin.html" target="_blank" rel="noopener">
+        <div class="s-left">
+          <div class="avatar checkin">🛎️</div>
+          <div>
+            <div class="s-name">Guest Check-In</div>
+            <div class="s-role">QR Code &amp; Check-In Form</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="note">
+      Shift: 7:00 AM – 4:00 PM<br />
+      On Android Chrome: tap ⋮ → <strong>Add to Home screen</strong>.
+    </div>
+  </div>
+
+  <div class="modal-bg" id="qrModal" onclick="closeQrModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2>PNB · InstaPay QR</h2>
+      <p>kalmaru Haven Siargao · Account No. XXXX XXXX 1491</p>
+      <img class="qr-img" src="pnb-qr.jpg" alt="PNB InstaPay QR Code" />
+      <button type="button" class="close-btn" onclick="closeQrModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const isDark = !document.body.classList.contains('dark');
+      localStorage.setItem('kalmaruTheme', isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    }
+    applyTheme(localStorage.getItem('kalmaruTheme') === 'dark');
+
+    function openQrModal() { document.getElementById('qrModal').classList.add('show'); }
+    function closeQrModal() { document.getElementById('qrModal').classList.remove('show'); }
+  </script>
+</body>
+</html>
